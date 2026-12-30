@@ -1,21 +1,22 @@
-import {useState} from "react";
-import {BrowserRouter,Routes,Route} from 'react-router-dom'
-import Header from "./components/Header.jsx";
-import Kpi from "./components/kpi.jsx";
+import { useState } from "react";
+import Header from "./components/Header";
+import { initialRovers } from "./data/rover";
+import Kpi from "./components/kpi";
+import Fleet from "./components/Fleet";
+import "./App.css";
 
-import {initialRovers} from "./data/rover.js";
+function App() {
+  const [rovers, setRover] = useState(initialRovers);
 
-import './App.css';
-export default function App(){
-    const [rovers,setRovers] = useState(initialRovers);
-    return(
-        <>
-        <Header />
-        <main className="page">
-            
-            <Kpi rovers = {rovers}></Kpi>
-            
-        </main>
-        </>
-    );
+  return (
+    <>
+      <Header />
+      <main className="page">
+        <Kpi rovers={rovers} />
+        <Fleet rovers={rovers} />
+      </main>
+    </>
+  );
 }
+
+export default App;
